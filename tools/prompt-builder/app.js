@@ -82,8 +82,17 @@
     status: id("status"),
     recommended: id("recommended"),
     features: id("features"),
-    reviewCriteria: id("reviewCriteria")
+    reviewCriteria: id("reviewCriteria"),
+    inputSection: id("inputSection"),
+    outputSection: id("outputSection"),
+    waymarker: id("waymarker"),
+    waymarkerTitle: id("waymarkerTitle"),
+    waymarkList: id("waymarkList")
   };
+
+  // 道しるべの状態。現在のページ内の値・モードだけを使い、保存や履歴は持たない。
+  const lastFocusedKey = {};
+  let generatedPrompt = "";
 
   createCheckboxes(fields.features, featureList, "feature_", false);
   createCheckboxes(fields.reviewCriteria, reviewCriteriaList, "review_criteria_", true);
@@ -96,6 +105,8 @@
   id("generateBtn").addEventListener("click", function () {
     renderCandidates();
     fields.output.value = buildPrompt();
+    generatedPrompt = fields.output.value;
+    renderWaymarks();
     setStatus("プロンプトを生成しました。");
   });
 
@@ -112,6 +123,9 @@
     fields.reviewCriteria.querySelectorAll("input").forEach(function (checkbox) {
       checkbox.checked = true;
     });
+    Object.keys(lastFocusedKey).forEach(function (mode) {
+      delete lastFocusedKey[mode];
+    });
     renderCandidates();
     updateModeView();
     setStatus("入力をクリアしました。");
@@ -122,6 +136,28 @@
     element.addEventListener("change", renderCandidates);
   });
   fields.features.addEventListener("change", renderCandidates);
+
+  fields.inputSection.addEventListener("input", renderWaymarks);
+  fields.inputSection.addEventListener("change", renderWaymarks);
+  fields.inputSection.addEventListener("focusin", function (event) {
+    const key = waymarkKeyOf(event.target);
+    if (key) {
+      lastFocusedKey[fields.mode.value] = key;
+      renderWaymarks();
+    }
+  });
+  fields.waymarkList.addEventListener("click", function (event) {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) {
+      return;
+    }
+    event.preventDefault();
+    moveToWaymark(link.getAttribute("href").slice(1));
+  });
+  id("backToWay").addEventListener("click", function (event) {
+    event.preventDefault();
+    returnToWaymarker();
+  });
 
   updateModeView();
   renderCandidates();
@@ -170,14 +206,18 @@
     return checkedValues(fields.reviewCriteria);
   }
 
-  function updateModeView() {
-    const mode = fields.mode.value;
-    const panels = {
+  function modePanels() {
+    return {
       newTool: fields.newToolFields,
       thirdPartyReview: fields.thirdPartyReviewFields,
       changeRequest: fields.changeRequestFields,
       decisionLog: fields.decisionLogFields
     };
+  }
+
+  function updateModeView() {
+    const mode = fields.mode.value;
+    const panels = modePanels();
 
     Object.keys(panels).forEach(function (key) {
       panels[key].classList.toggle("hidden", key !== mode);
@@ -185,6 +225,169 @@
 
     fields.recommendSection.classList.toggle("hidden", mode !== "newTool");
     fields.modeDescription.textContent = modeDescriptions[mode] || "";
+    renderWaymarks();
+  }
+
+  // 入力の道しるべ：表示中のモードの入力欄を、画面上の順に実際の欄から拾って一覧にする。
+  function waymarkItems() {
+    const panel = modePanels()[fields.mode.value];
+    return Array.from(panel.querySelectorAll("input[type='text'], textarea, select, fieldset")).map(function (element) {
+      if (element.tagName === "FIELDSET") {
+        const container = element.querySelector(".checks");
+        const names = checkedValues(container);
+        return {
+          key: container.id,
+          label: element.querySelector("legend").textContent.trim(),
+          focusElement: container.querySelector("input"),
+          anchorElement: element,
+          state: names.length > 0 ? "選択中" : "未選択",
+          filled: names.length > 0,
+          summary: names.length > 0 ? names.length + "件: " + names.join("、") : ""
+        };
+      }
+
+      const label = Array.from(element.closest("label").childNodes)
+        .filter(function (node) { return node.nodeType === Node.TEXT_NODE; })
+        .map(function (node) { return node.textContent; })
+        .join("").trim();
+
+      if (element.tagName === "SELECT") {
+        return {
+          key: element.id,
+          label: label,
+          focusElement: element,
+          anchorElement: element.closest("label"),
+          state: "選択中",
+          filled: true,
+          summary: element.options[element.selectedIndex].text
+        };
+      }
+
+      const text = element.value.replace(/\s+/g, " ").trim();
+      return {
+        key: element.id,
+        label: label,
+        focusElement: element,
+        anchorElement: element.closest("label"),
+        state: text ? "入力済み" : "未入力",
+        filled: text !== "",
+        summary: text.length > 60 ? text.slice(0, 60) + "…" : text
+      };
+    });
+  }
+
+  function outputWaymark() {
+    let state = "未生成";
+    let summary = "";
+    if (generatedPrompt) {
+      if (buildPrompt() === generatedPrompt) {
+        state = "生成済み";
+        summary = fields.output.value.split("\n").length + "行";
+      } else {
+        state = "生成後に変更あり";
+        summary = "生成後に入力やモードが変わっています。";
+      }
+    }
+    return {
+      key: "output",
+      label: "生成プロンプト",
+      focusElement: fields.output,
+      anchorElement: fields.outputSection,
+      state: state,
+      filled: false,
+      summary: summary,
+      view: true
+    };
+  }
+
+  // フォーカスした要素が道しるべの項目に対応する場合、その項目の key を返す。
+  function waymarkKeyOf(element) {
+    if (!element || !modePanels()[fields.mode.value].contains(element)) {
+      return "";
+    }
+    if (element.matches("input[type='checkbox']")) {
+      return element.closest(".checks").id;
+    }
+    return element.matches("input[type='text'], textarea, select") ? element.id : "";
+  }
+
+  function renderWaymarks() {
+    const items = waymarkItems();
+    const current = items.find(function (item) {
+      return item.key === lastFocusedKey[fields.mode.value];
+    }) || items.find(function (item) {
+      return !item.filled;
+    });
+    const all = items.concat(outputWaymark());
+
+    fields.waymarkList.style.setProperty("--way-rows", Math.ceil(all.length / 2));
+    fields.waymarkList.innerHTML = "";
+    all.forEach(function (item) {
+      const isCurrent = item === current;
+      const kind = item.view ? "is-view" : (item.filled ? "is-edit" : "is-input");
+      const action = item.view ? "結果を見る" : (item.filled ? "ここを修正" : "ここから入力");
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      const dot = document.createElement("span");
+      const head = document.createElement("span");
+      const name = document.createElement("span");
+      const state = document.createElement("span");
+      const actionText = document.createElement("span");
+
+      li.className = "way-item" + (isCurrent ? " is-current" : "");
+      link.className = "way-link " + kind;
+      link.href = "#" + item.focusElement.id;
+      if (isCurrent) {
+        link.setAttribute("aria-current", "true");
+      }
+
+      dot.className = "way-dot";
+      dot.setAttribute("aria-hidden", "true");
+      head.className = "way-head";
+      name.className = "way-name";
+      name.textContent = item.label;
+      state.className = "way-state" + (/^未/.test(item.state) ? " is-empty" : "");
+      state.textContent = item.state;
+      head.append(name, " ", state);
+      if (isCurrent) {
+        const here = document.createElement("span");
+        here.className = "way-here";
+        here.textContent = "続きの箇所";
+        head.append(" ", here);
+      }
+      actionText.className = "way-action";
+      actionText.textContent = action;
+
+      link.append(head);
+      if (item.summary) {
+        const summary = document.createElement("span");
+        summary.className = "way-summary";
+        summary.textContent = item.summary;
+        link.append(summary);
+      }
+      link.append(actionText);
+      li.append(dot, link);
+      fields.waymarkList.appendChild(li);
+    });
+  }
+
+  // 該当の欄へ移動してフォーカスする。移動先の見出し（ラベル）も見えるよう、欄を含む領域の先頭へ寄せる。
+  function moveToWaymark(targetId) {
+    const target = id(targetId);
+    if (!target) {
+      return;
+    }
+    const anchor = target.closest(target.type === "checkbox" ? "fieldset" : "label, #outputSection") || target;
+    anchor.scrollIntoView({ block: "start" });
+    target.focus({ preventScroll: true });
+  }
+
+  // 生成後などに、入力の道しるべへ戻って修正する箇所を選べるようにする。
+  function returnToWaymarker() {
+    renderWaymarks();
+    fields.waymarker.scrollIntoView({ block: "start" });
+    const link = fields.waymarkList.querySelector("a[aria-current]") || fields.waymarkList.querySelector("a");
+    (link || fields.waymarkerTitle).focus();
   }
 
   // 推薦するのは sourcePaths に登録された実在文書のみ。専用ガイドがない分野（AD、PDF等）は推薦しない。
