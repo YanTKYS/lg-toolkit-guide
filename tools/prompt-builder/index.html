@@ -22,7 +22,7 @@
     </ul>
   </section>
 
-  <section class="card">
+  <section id="inputSection" class="card">
     <h2>入力</h2>
 
     <label class="mode-select">生成モード
@@ -35,6 +35,17 @@
     </label>
 
     <p id="modeDescription" class="note mode-description"></p>
+
+    <nav id="waymarker" class="waymarker" aria-labelledby="waymarkerTitle">
+      <details id="waymarkDetails">
+        <summary id="waymarkSummary">
+          <h3 id="waymarkerTitle" class="waymarker-title">入力の道しるべ</h3>
+          <span id="waymarkCurrent" class="way-current-line"></span>
+        </summary>
+        <p class="note">項目を選ぶと、その入力欄へ移動します。「入力済み」「未入力」は欄の現在の状態で、必須や完了の判定ではありません。</p>
+        <ul id="waymarkList" class="waymark-list"></ul>
+      </details>
+    </nav>
 
     <div id="newToolFields" class="mode-panel">
       <div class="grid">
@@ -126,8 +137,9 @@
     <p class="note">推奨同梱文書は、このリポジトリにある既存ガイドのうち入力条件に関係するものだけを示す補助候補です。AD操作やPDF処理などの専用ガイドはありません。最終判断は利用者が行い、環境・業務ルール依存の事項は作業前に確認してください。</p>
   </section>
 
-  <section class="card">
+  <section id="outputSection" class="card">
     <h2>生成プロンプト</h2>
+    <p class="note way-back"><a id="backToWay" href="#waymarker">入力の道しるべへ戻り、修正する箇所を選ぶ</a></p>
     <textarea id="output" rows="26"></textarea>
   </section>
 </main>

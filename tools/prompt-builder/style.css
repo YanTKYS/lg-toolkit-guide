@@ -251,6 +251,191 @@ a {
   font-size: 0.95rem;
 }
 
+/* 入力の道しるべ：既存の入力欄へ移動するための補助。配色はこの領域に限定し、他の画面要素は変えない */
+.waymarker {
+  --way-main: #96351e;
+  --way-text: #382c22;
+  --way-ground: #f3ebdb;
+  --way-road: #d3b385;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--way-ground);
+  color: var(--way-text);
+  scroll-margin-top: 16px;
+}
+
+.waymarker-title {
+  display: inline;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.waymarker summary {
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.waymarker summary:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.waymarker details[open] .way-current-line {
+  display: none;
+}
+
+.way-current-line {
+  margin-left: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.waymarker .note {
+  margin: 2px 0 8px;
+  color: var(--way-text);
+}
+
+.waymark-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 砂色の通りの線に、各項目を同じ距離で並べる */
+.way-item {
+  position: relative;
+  min-width: 0;
+  padding-left: 32px;
+}
+
+.way-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 4px;
+  background: var(--way-road);
+}
+
+/* 白抜きの丸は通過点、赤瓦色の丸は続きの箇所 */
+.way-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border: 3px solid var(--way-main);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.is-current .way-dot {
+  background: var(--way-main);
+}
+
+.way-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.way-link:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.way-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.way-name {
+  font-weight: 800;
+}
+
+.way-state {
+  padding: 0 6px;
+  border: 1px solid var(--way-text);
+  border-radius: 3px;
+  background: #ffffff;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.way-state.is-empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+.way-here {
+  color: var(--way-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.way-summary {
+  grid-column: 1;
+  overflow: hidden;
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.way-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 3px 10px;
+  border: 2px solid var(--way-main);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--way-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 「ここから入力」は塗り、「ここを修正」「結果を見る」は枠で区別する */
+.way-link.is-input .way-action {
+  background: var(--way-main);
+  color: #ffffff;
+}
+
+.way-back {
+  margin: 0 0 8px;
+}
+
+/* 移動先の欄が画面の端に張り付かないようにする */
+.mode-panel label,
+.mode-panel fieldset,
+#outputSection {
+  scroll-margin-top: 16px;
+}
+
+@media (min-width: 901px) {
+  .waymark-list {
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--way-rows, 1), auto);
+  }
+}
+
 @media (max-width: 900px) {
   .grid,
   .checks {
@@ -266,6 +451,15 @@ a {
 
   .card {
     padding: 12px;
+  }
+
+  .waymarker {
+    padding: 4px 10px;
+  }
+
+  .way-current-line {
+    display: block;
+    margin-left: 0;
   }
 
   .buttons button {
