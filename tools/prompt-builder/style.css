@@ -266,15 +266,32 @@ a {
 }
 
 .waymarker-title {
+  display: inline;
   margin: 0;
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.4;
 }
 
-.waymarker-title:focus-visible {
+.waymarker summary {
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.waymarker summary:focus-visible {
   outline: 4px solid var(--focus);
   outline-offset: 2px;
+}
+
+.waymarker details[open] .way-current-line {
+  display: none;
+}
+
+.way-current-line {
+  margin-left: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .waymarker .note {
@@ -437,7 +454,12 @@ a {
   }
 
   .waymarker {
-    padding: 10px;
+    padding: 4px 10px;
+  }
+
+  .way-current-line {
+    display: block;
+    margin-left: 0;
   }
 
   .buttons button {

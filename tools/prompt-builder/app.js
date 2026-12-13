@@ -86,7 +86,9 @@
     inputSection: id("inputSection"),
     outputSection: id("outputSection"),
     waymarker: id("waymarker"),
-    waymarkerTitle: id("waymarkerTitle"),
+    waymarkDetails: id("waymarkDetails"),
+    waymarkSummary: id("waymarkSummary"),
+    waymarkCurrent: id("waymarkCurrent"),
     waymarkList: id("waymarkList")
   };
 
@@ -126,6 +128,7 @@
     Object.keys(lastFocusedKey).forEach(function (mode) {
       delete lastFocusedKey[mode];
     });
+    generatedPrompt = "";
     renderCandidates();
     updateModeView();
     setStatus("入力をクリアしました。");
@@ -137,6 +140,7 @@
   });
   fields.features.addEventListener("change", renderCandidates);
 
+  fields.output.addEventListener("input", renderWaymarks);
   fields.inputSection.addEventListener("input", renderWaymarks);
   fields.inputSection.addEventListener("change", renderWaymarks);
   fields.inputSection.addEventListener("focusin", function (event) {
@@ -158,6 +162,9 @@
     event.preventDefault();
     returnToWaymarker();
   });
+
+  // 狭幅では道しるべを閉じておき、入力欄を遠ざけない。広い画面では開いておく。
+  fields.waymarkDetails.open = window.matchMedia("(min-width: 901px)").matches;
 
   updateModeView();
   renderCandidates();
@@ -279,13 +286,16 @@
   function outputWaymark() {
     let state = "未生成";
     let summary = "";
-    if (generatedPrompt) {
-      if (buildPrompt() === generatedPrompt) {
-        state = "生成済み";
-        summary = fields.output.value.split("\n").length + "行";
-      } else {
+    if (fields.output.value) {
+      if (fields.output.value !== generatedPrompt) {
+        state = "出力欄を編集済み";
+        summary = "生成した内容から出力欄で変更されています。";
+      } else if (buildPrompt() !== generatedPrompt) {
         state = "生成後に変更あり";
         summary = "生成後に入力やモードが変わっています。";
+      } else {
+        state = "生成済み";
+        summary = fields.output.value.split("\n").length + "行";
       }
     }
     return {
@@ -320,6 +330,9 @@
     });
     const all = items.concat(outputWaymark());
 
+    fields.waymarkCurrent.textContent = current
+      ? "続きの箇所: " + current.label + "（" + current.state + "）"
+      : "";
     fields.waymarkList.style.setProperty("--way-rows", Math.ceil(all.length / 2));
     fields.waymarkList.innerHTML = "";
     all.forEach(function (item) {
@@ -378,6 +391,10 @@
       return;
     }
     const anchor = target.closest(target.type === "checkbox" ? "fieldset" : "label, #outputSection") || target;
+    // 狭幅では移動前に道しるべを閉じ、移動先を画面の上に出す。
+    if (!window.matchMedia("(min-width: 901px)").matches) {
+      fields.waymarkDetails.open = false;
+    }
     anchor.scrollIntoView({ block: "start" });
     target.focus({ preventScroll: true });
   }
@@ -385,9 +402,10 @@
   // 生成後などに、入力の道しるべへ戻って修正する箇所を選べるようにする。
   function returnToWaymarker() {
     renderWaymarks();
+    fields.waymarkDetails.open = true;
     fields.waymarker.scrollIntoView({ block: "start" });
     const link = fields.waymarkList.querySelector("a[aria-current]") || fields.waymarkList.querySelector("a");
-    (link || fields.waymarkerTitle).focus();
+    (link || fields.waymarkSummary).focus();
   }
 
   // 推薦するのは sourcePaths に登録された実在文書のみ。専用ガイドがない分野（AD、PDF等）は推薦しない。
