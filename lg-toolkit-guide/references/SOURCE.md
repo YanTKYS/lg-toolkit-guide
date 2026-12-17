@@ -3,13 +3,13 @@
 この Skill の `references/` と `LICENSE` は、次のリポジトリの正本を改変せずにコピーしたものです。
 
 - 出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）
-- 生成元の正本の最終コミット：46ec32b412de51997beec43602448099f119bef8 2026-12-07
+- 生成元の正本の最終コミット：9b769018af04f1721599e4c20b17d44727c79757 2026-12-17
 - 再生成：リポジトリのルートで `python3 scripts/build_skill.py`（差の確認だけなら `--check`）
 
 | Skill 内のファイル | 正本 | SHA-256 |
 |---|---|---|
 | `references/guides/00_policy.md` | `guides/00_policy.md` | `8ee08a58ad8a04d7dc3bb93771ec0802cf63e0690220f1f8953e4aea9ae7a3ab` |
-| `references/guides/01_ai_coding_rules.md` | `guides/01_ai_coding_rules.md` | `f0172d8b527fec4c7237d9dc0e083b6555cae3ce15222b0321491728749af7e1` |
+| `references/guides/01_ai_coding_rules.md` | `guides/01_ai_coding_rules.md` | `05faa027e086d07f32cbf52e775a1c012d27139450caff4c9ab13de5ea738317` |
 | `references/guides/02_tool_design_template.md` | `guides/02_tool_design_template.md` | `903f48135f5a2fc659acb2db92d835a200cebd049c366c36b19091b2b2f4df8c` |
 | `references/guides/03_security_privacy_rules.md` | `guides/03_security_privacy_rules.md` | `547f5e38ea693ce972977e2c734744e6dc81d0a3d4e4a0ea96456861cd85521a` |
 | `references/guides/04_ui_ux_rules.md` | `guides/04_ui_ux_rules.md` | `023027cc91f02ed0c67d2bb34df9c35409e2a1d291e553d91fc0a78aeb44b5b0` |
@@ -23,5 +23,5 @@
 | `references/guides/12_office_interop_checklist.md` | `guides/12_office_interop_checklist.md` | `20a8b62f1d6707a7fe48f301c143c7a132a302af41b217f4ac9618d1f58c85ab` |
 | `references/guides/13_policy_deviation_review.md` | `guides/13_policy_deviation_review.md` | `3051f96374acd2dcbbffdaa1ced4354e49fb15a460f5aede0955729a072a0896` |
 | `references/guides/14_github_actions_build_release.md` | `guides/14_github_actions_build_release.md` | `f8cd18987032ba055665a121a451a73bb40bd31a5fa47d71392b1212d70be6cc` |
-| `references/exports/guide_context.md` | `exports/guide_context.md` | `492436ad4a950f20e1ebf28843af58ffde94eee1b715d0f91e4301922c32e860` |
+| `references/exports/guide_context.md` | `exports/guide_context.md` | `9ae37d81715b00253b278acbdf71a5d7055d6d768cb65c8e232f161f8433f76e` |
 | `LICENSE` | `LICENSE` | `9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411` |
