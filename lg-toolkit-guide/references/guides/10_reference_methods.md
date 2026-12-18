@@ -23,14 +23,14 @@ Vibe-coding環境によって、GitHubリポジトリURL、GitHub Pages、raw.gi
 ## 3. GitHub Pages方式
 
 - 人間にもAIにも読みやすいWeb入口
-- URL例: `https://yantkys.github.io/lg_toolkit_guide/`
+- URL例: `https://yantkys.github.io/lg-toolkit-guide/`
 - WebFetchや通常のWeb参照で読める場合がある
 - ただし403になる環境もある
 
 ## 4. raw.githubusercontent.com方式
 
 - `guide_context.md` を生Markdownとして直接読ませる方式
-- URL例: `https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/exports/guide_context.md`
+- URL例: `https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/exports/guide_context.md`
 - HTML装飾がなく、AIに読ませやすい
 - ただし raw.githubusercontent.com も403になる環境がある
 
@@ -143,8 +143,8 @@ Claude Code向けの参考例:
 
 - 庁内URL、内部IP、認証付きページ、個人情報を含むページをFetch対象にしない
 - 取得対象は原則として以下に限定する
-  - `https://yantkys.github.io/lg_toolkit_guide/`
-  - `https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/exports/guide_context.md`
+  - `https://yantkys.github.io/lg-toolkit-guide/`
+  - `https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/exports/guide_context.md`
 - MCP Fetchは内部ネットワーク情報を取得できる場合があるため、取り扱いに注意する
 - 取得に失敗した場合は推測で実装を進めない
 - 最終的には `reference/guide_context.md` の同梱方式が最も確実
@@ -155,10 +155,10 @@ Claude Code向けの参考例:
 まず、以下の順で開発ガイドを参照できるか確認してください。
 
 1. GitHub Pages
-https://yantkys.github.io/lg_toolkit_guide/
+https://yantkys.github.io/lg-toolkit-guide/
 
 2. raw.githubusercontent.com
-https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/exports/guide_context.md
+https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/exports/guide_context.md
 
 3. MCP Fetch
 MCP Fetchが利用可能な場合は、上記いずれかのURLをfetchツールで取得してください。
@@ -175,10 +175,10 @@ MCP Fetchが利用可能な場合は、上記いずれかのURLをfetchツール
 以下のいずれかの方法で開発ガイドを参照してください。
 
 1. GitHub Pages
-https://yantkys.github.io/lg_toolkit_guide/
+https://yantkys.github.io/lg-toolkit-guide/
 
 2. raw.githubusercontent.com
-https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/exports/guide_context.md
+https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/exports/guide_context.md
 
 3. MCP Fetch
 MCP Fetchが利用可能な場合は、上記いずれかのURLをfetchツールで取得してください。
@@ -205,7 +205,7 @@ MCP Fetchが利用可能な場合は、上記いずれかのURLをfetchツール
 3. 作成したファイル
 4. 実装した機能
 5. ガイドだけでは判断しづらかった点
-6. lg_toolkit_guide 側へフィードバックすべき改善点
+6. lg-toolkit-guide 側へフィードバックすべき改善点
 ```
 
 ## 12. Agent Skill 方式

@@ -1,14 +1,14 @@
 ---
 name: lg-toolkit-guide
-description: 閉域・庁内ネットワークで職員が使う小規模な内部業務支援ツール（JavaScriptの静的Web、PowerShell、C#）の新規開発、改修、レビュー、配布・リリース準備、README・設計・テスト・引継ぎ文書の作成で、lg_toolkit_guide の開発ガイド（開発方針、AIコーディングルール、セキュリティ・個人情報、UI/UX、テスト、リリース、Office Interop、方針逸脱レビュー等）に従うときに使う。Use when developing, modifying, reviewing or releasing small internal business tools for closed or intranet municipal environments under the lg_toolkit_guide rules.
+description: 閉域・庁内ネットワークで職員が使う小規模な内部業務支援ツール（JavaScriptの静的Web、PowerShell、C#）の新規開発、改修、レビュー、配布・リリース準備、README・設計・テスト・引継ぎ文書の作成で、lg-toolkit-guide の開発ガイド（開発方針、AIコーディングルール、セキュリティ・個人情報、UI/UX、テスト、リリース、Office Interop、方針逸脱レビュー等）に従うときに使う。Use when developing, modifying, reviewing or releasing small internal business tools for closed or intranet municipal environments under the lg-toolkit-guide rules.
 license: CC-BY-4.0（全文は LICENSE）
 metadata:
-  source: https://github.com/YanTKYS/lg_toolkit_guide
+  source: https://github.com/YanTKYS/lg-toolkit-guide
 ---
 
 # lg-toolkit-guide
 
-`lg_toolkit_guide` の開発ガイドを参照して作業するための入口です。ルールの正本は `references/guides/` の各文書で、リポジトリの `guides/` を改変せずにコピーしたものです。この SKILL.md は参照先を示すだけで、ルールを追加・変更しません。内容が食い違う場合は `references/` の文書に従ってください。
+`lg-toolkit-guide` の開発ガイドを参照して作業するための入口です。ルールの正本は `references/guides/` の各文書で、リポジトリの `guides/` を改変せずにコピーしたものです。この SKILL.md は参照先を示すだけで、ルールを追加・変更しません。内容が食い違う場合は `references/` の文書に従ってください。
 
 ## 適用範囲
 
@@ -51,4 +51,4 @@ metadata:
 
 ## ライセンス
 
-この Skill は CC BY 4.0 で提供します（全文は [LICENSE](LICENSE)）。出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 。`references/` は正本を改変せずにコピーしたものです。この Skill を改変して配布する場合は、その旨を示してください。
+この Skill は CC BY 4.0 で提供します（全文は [LICENSE](LICENSE)）。出典：lg-toolkit-guide（YanTKYS）https://github.com/YanTKYS/lg-toolkit-guide 。`references/` は正本を改変せずにコピーしたものです。この Skill を改変して配布する場合は、その旨を示してください。

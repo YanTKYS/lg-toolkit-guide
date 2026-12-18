@@ -1,6 +1,6 @@
 # examples 配下の説明
 
-このディレクトリは、`lg_toolkit_guide` を使った成果物の記入例・実証例をまとめる場所です。
+このディレクトリは、`lg-toolkit-guide` を使った成果物の記入例・実証例をまとめる場所です。
 
 ## 1. examples/01_filename_sanitizer
 

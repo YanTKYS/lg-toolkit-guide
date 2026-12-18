@@ -4,7 +4,7 @@
 
 この文書は、C# WinFormsなどの配布物を作る内部ツールで、GitHub Actionsによる通常ビルドとリリースビルドの標準方針を整理するための任意ガイドです。
 
-`lg_toolkit_guide` 全体をCI/CD前提にするものではありません。配布zip、GitHub Release、release note管理が必要な個別ツールで、必要に応じて参照してください。
+`lg-toolkit-guide` 全体をCI/CD前提にするものではありません。配布zip、GitHub Release、release note管理が必要な個別ツールで、必要に応じて参照してください。
 
 目的:
 

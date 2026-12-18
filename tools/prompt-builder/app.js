@@ -26,8 +26,8 @@
   ];
 
   // 利用先での同梱配置名 → このリポジトリ上の原本パス（main にコミット済みの実在ファイルのみ登録する）
-  const REPO_BLOB_BASE = "https://github.com/YanTKYS/lg_toolkit_guide/blob/main/";
-  const REPO_RAW_BASE = "https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/";
+  const REPO_BLOB_BASE = "https://github.com/YanTKYS/lg-toolkit-guide/blob/main/";
+  const REPO_RAW_BASE = "https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/";
   const sourcePaths = {
     "reference/guide_context.md": "exports/guide_context.md",
     "reference/11_non_web_tool_patterns.md": "guides/11_non_web_tool_patterns.md",
@@ -485,7 +485,7 @@
         "以下の順で開発ガイドを参照してください。",
         "",
         "1. GitHub Pages",
-        "https://yantkys.github.io/lg_toolkit_guide/",
+        "https://yantkys.github.io/lg-toolkit-guide/",
         "",
         "2. raw.githubusercontent.com（推奨文書の直接URL）",
         ...rawUrlLines(refs),
@@ -583,7 +583,7 @@
       "- テスト・文書整合の結果",
       "- 未確認事項（理由・リスク・次アクション）",
       "- あえて変更しなかったもの",
-      "- lg_toolkit_guide 側へフィードバックすべき改善点"
+      "- lg-toolkit-guide 側へフィードバックすべき改善点"
     ].join("\n");
   }
 
