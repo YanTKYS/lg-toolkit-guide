@@ -3,7 +3,7 @@
 この Skill の `references/` と `LICENSE` は、次のリポジトリの正本を改変せずにコピーしたものです。
 
 - 出典：lg-toolkit-guide（YanTKYS）https://github.com/YanTKYS/lg-toolkit-guide 、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）
-- 生成元の正本の最終コミット：bdedabb53eed8835a4c9372a04ab4fed992d8fed 2026-12-17（未コミットの変更を含む作業ツリーから生成）
+- 生成元の正本の最終コミット：a20351c2aa234063e98a1fcb07a30b1269db079c 2026-12-18
 - 再生成：リポジトリのルートで `python3 scripts/build_skill.py`（差の確認だけなら `--check`）
 
 | Skill 内のファイル | 正本 | SHA-256 |
