@@ -1,13 +1,13 @@
 # guide_context.md（Vibe-coding開始時の最小ガードレール）
 
-GitHub上のガイドを参照できない環境では、このファイルを対象リポジトリの `reference/guide_context.md` に同梱する。これは詳細仕様集ではない。個別技術、UI、テスト、配布の詳細が必要なら `lg_toolkit_guide/guides/` の該当文書を追加参照する。
+GitHub上のガイドを参照できない環境では、このファイルを対象リポジトリの `reference/guide_context.md` に同梱する。これは詳細仕様集ではない。個別技術、UI、テスト、配布の詳細が必要なら `lg-toolkit-guide/guides/` の該当文書を追加参照する。
 
 ## 1. 対象と役割
 
 - 閉域・庁内ネットワークで使う、小規模な内部業務支援ツールを対象とする。
 - 基幹システム、公式記録、法令判断、最終業務判断を代替しない。
 - 恒久ルールはガイド、個別プロンプトは案件固有の目的・要件・制約・作業内容を担う。
-- 再利用可能なコードは `lg_toolkit` で管理し、`lg_toolkit_guide` に共通ライブラリを置かない。
+- 再利用可能なコードは `lg-toolkit` で管理し、`lg-toolkit-guide` に共通ライブラリを置かない。
 
 ## 2. 安全と環境
 
@@ -115,4 +115,4 @@ Markdown、HTML、CSS、JavaScript、C#等は、raw表示でも読める通常�
 
 ---
 
-出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）
+出典：lg-toolkit-guide（YanTKYS）https://github.com/YanTKYS/lg-toolkit-guide 、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）

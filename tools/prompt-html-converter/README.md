@@ -4,7 +4,7 @@ Markdown形式のプロンプトを、HTML/XML風の構造化プロンプトへ�
 
 GitHub Pages想定URL:
 
-- `https://yantkys.github.io/lg_toolkit_guide/tools/prompt-html-converter/`
+- `https://yantkys.github.io/lg-toolkit-guide/tools/prompt-html-converter/`
 
 ## 目的
 

@@ -1,6 +1,6 @@
-# lg_toolkit_guide（GitHub Pages入口）
+# lg-toolkit-guide（GitHub Pages入口）
 
-このページは、`lg_toolkit_guide` をVibe-coding環境から参照しやすくするための入口です。  
+このページは、`lg-toolkit-guide` をVibe-coding環境から参照しやすくするための入口です。  
 リポジトリURLを直接読めない環境でも、Webページとして主要文書へ到達できるように構成しています。
 
 ---
@@ -11,9 +11,9 @@
 - guides / prompts / examples / exports への導線を1ページに集約する。
 - URL参照不可時の代替手順を明確にする。
 
-## 2. lg_toolkit_guide の概要
+## 2. lg-toolkit-guide の概要
 
-`lg_toolkit_guide` は、閉域または庁内ネットワークで利用する小規模内部ツールを、Vibe-codingで安全・継続的に開発するためのドキュメント基盤です。
+`lg-toolkit-guide` は、閉域または庁内ネットワークで利用する小規模内部ツールを、Vibe-codingで安全・継続的に開発するためのドキュメント基盤です。
 
 - `guides/`: 方針・ルール・テンプレート・チェックリスト
 - `prompts/`: AIへ投入する実行用プロンプト
@@ -37,7 +37,7 @@
 ## 5. exports/guide_context.md
 
 - 最小ガイド: [exports/guide_context.md](./exports/guide_context.md)
-- raw参照: https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/exports/guide_context.md
+- raw参照: https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/exports/guide_context.md
 
 ## 6. guides 配下の主要文書
 

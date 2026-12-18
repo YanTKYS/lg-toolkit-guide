@@ -1,4 +1,4 @@
-# lg_toolkit_guide
+# lg-toolkit-guide
 
 閉域または庁内ネットワークで使う小規模な内部業務支援ツールを、Vibe-codingで安全かつ実用的に開発するためのガイド集です。
 
@@ -6,11 +6,11 @@
 
 ## リポジトリの役割分担
 
-- **lg_toolkit_guide**: ガイド、文書テンプレート、プロンプト、ガイド利用の補助ツール
-- [**lg_toolkit**](https://github.com/YanTKYS/lg_toolkit): 再利用可能なコード部品
+- **lg-toolkit-guide**: ガイド、文書テンプレート、プロンプト、ガイド利用の補助ツール
+- [**lg-toolkit**](https://github.com/YanTKYS/lg-toolkit): 再利用可能なコード部品
 - **個別ツールリポジトリ**: 各内部ツールの実装と案件固有文書
 
-`lg_toolkit_guide` 内に `common/` や共通ライブラリは設けません。本リポジトリ内の実装は、[プロンプトビルダー](https://yantkys.github.io/lg_toolkit_guide/tools/prompt-builder/) などガイド利用の補助ツールに限定します。
+`lg-toolkit-guide` 内に `common/` や共通ライブラリは設けません。本リポジトリ内の実装は、[プロンプトビルダー](https://yantkys.github.io/lg-toolkit-guide/tools/prompt-builder/) などガイド利用の補助ツールに限定します。
 
 ## 対象
 
@@ -67,8 +67,8 @@ GitHubを直接参照できない環境では、`exports/guide_context.md` を�
 `prompts/` はガイドを再掲する場所ではなく、案件固有情報を入力して作業を開始するための実行用プロンプトです。第三者AIレビュー、変更申請、判断ログのプロンプトは現在の役割を維持します。
 
 - [prompts/README.md](prompts/README.md)
-- [プロンプトビルダー](https://yantkys.github.io/lg_toolkit_guide/tools/prompt-builder/)
-- [Markdownプロンプト → HTML/XML風変換](https://yantkys.github.io/lg_toolkit_guide/tools/prompt-html-converter/)
+- [プロンプトビルダー](https://yantkys.github.io/lg-toolkit-guide/tools/prompt-builder/)
+- [Markdownプロンプト → HTML/XML風変換](https://yantkys.github.io/lg-toolkit-guide/tools/prompt-html-converter/)
 
 ## Agent Skill（lg-toolkit-guide）
 
@@ -79,8 +79,8 @@ Claude Code、Codex など Agent Skill に対応した環境向けに、ガイ�
 
 ## GitHub Pages
 
-- 公開入口: https://yantkys.github.io/lg_toolkit_guide/
-- 最小ガードレール（raw）: https://raw.githubusercontent.com/YanTKYS/lg_toolkit_guide/main/exports/guide_context.md
+- 公開入口: https://yantkys.github.io/lg-toolkit-guide/
+- 最小ガードレール（raw）: https://raw.githubusercontent.com/YanTKYS/lg-toolkit-guide/main/exports/guide_context.md
 
 Pagesやrawを参照できない場合は同梱方式へ切り替え、必要な追加ガイドだけを提示します。ガイドが読めない状態で推測実装を始めません。
 
@@ -94,7 +94,7 @@ Pagesやrawを参照できない場合は同梱方式へ切り替え、必要な
 | `tools/` 配下の HTML・CSS・JavaScript・SVG（上の行の文書・テンプレートを除く）、`scripts/` | 補助ツールの実装コード、アイコン、Skill の再生成スクリプト | MIT | [LICENSE-CODE](LICENSE-CODE) |
 
 - 文書中のコード例・設定例、コピーして使うテンプレートやプロンプトは、その文書の一部として CC BY 4.0 で提供します。`exports/guide_context.md` を `reference/guide_context.md` として他のリポジトリへ同梱する場合も同じです。
-- CC BY 4.0 の文書を利用・改変・再配布するときは、[CC BY 4.0 のリーガルコード](https://creativecommons.org/licenses/by/4.0/legalcode)（[LICENSE](LICENSE)）の条件に従ってください。クレジット表示の例：「出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 、CC BY 4.0」。改変した場合は、その旨も示してください。
+- CC BY 4.0 の文書を利用・改変・再配布するときは、[CC BY 4.0 のリーガルコード](https://creativecommons.org/licenses/by/4.0/legalcode)（[LICENSE](LICENSE)）の条件に従ってください。クレジット表示の例：「出典：lg-toolkit-guide（YanTKYS）https://github.com/YanTKYS/lg-toolkit-guide 、CC BY 4.0」。改変した場合は、その旨も示してください。
 - 補助ツールのコードを利用・再配布するときは、[LICENSE-CODE](LICENSE-CODE) の著作権表示と許諾文を残してください。
 - ガイドで言及するデザインシステム、製品、外部サービス等の名称・商標は各権利者に帰属し、上記ライセンスの対象外です。リンク先の外部資料は、それぞれの条件に従います。
 

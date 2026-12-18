@@ -59,7 +59,7 @@ def render_source_md(commit: str) -> str:
         "",
         "この Skill の `references/` と `LICENSE` は、次のリポジトリの正本を改変せずにコピーしたものです。",
         "",
-        "- 出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 、"
+        "- 出典：lg-toolkit-guide（YanTKYS）https://github.com/YanTKYS/lg-toolkit-guide 、"
         "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）",
         f"- 生成元の正本の最終コミット：{commit}",
         "- 再生成：リポジトリのルートで `python3 scripts/build_skill.py`（差の確認だけなら `--check`）",
