@@ -9,7 +9,7 @@
 
 ## 2026-12
 
-- **2026-12-19** `guides/14_github_actions_build_release.md` の推奨Actionバージョンを更新（checkout・setup-node・setup-python v7、setup-dotnet・cache v6、upload-artifact v7、download-artifact v8。いずれもNode 24）し、Action自体とアプリ対象SDKの版が別であることを明記。あわせて、`persist-credentials: false`、固定方法は組織の方針に従うこと、未信頼の入力を `run:` に直接展開しないことを追記し、サンプルを修正。`guides/05_release_checklist.md` に確認項目を1行追加し、Skill の同梱版を再生成。（Issue #82）
+- **2026-12-19** `guides/14_github_actions_build_release.md` の推奨Actionバージョンを更新（checkout・setup-node・setup-python v7、setup-dotnet・cache v6、upload-artifact v7、download-artifact v8。いずれもNode 24）し、Action自体とアプリ対象SDKの版が別であることを明記。あわせて、`persist-credentials: false`、固定方法は組織の方針に従うこと、未信頼の入力を `run:` に直接展開しないことを追記し、サンプルを修正。`guides/05_release_checklist.md` に確認項目を1行追加し、Skill の同梱版を再生成。（PR #83、Issue #82）
 - **2026-12-18** リポジトリ名の変更（`lg_toolkit_guide` → `lg-toolkit-guide`、`lg_toolkit` → `lg-toolkit`）に合わせ、README、`index.md`、ガイド、`exports/guide_context.md`、Skill、再生成スクリプトの出典表示、補助ツール（プロンプトビルダーの生成プロンプトとリンク、変換ツール、favicon）にある名称とGitHub・raw・Pages の URL を更新し、Skill の同梱版を再生成。Skill 名・配置・ライセンス、ガイドの内容、補助ツールの機能・データ形式は変更なし。（PR #81、Issue #80）
 - **2026-12-18** ルートに `AGENTS.md` を新設し、このリポジトリで作業するAI向けの固有ルール（正本とSkill同梱コピーの更新手順、ガイドとコードのライセンスの区別、補助ツールの通常HTTP対応、変更履歴・報告の運用）を短く明文化。詳細は README とガイドを参照する形とし、ガイド・Skill・補助ツールの内容は変更なし。（PR #79、Issue #78）
 - **2026-12-17** デジタル庁「AI駆動開発実践ガイドブック（DS-930）」を参照し、2点を補足。テストの期待結果を要求・仕様から定め、実装の出力を正解にしない（`guides/01_ai_coding_rules.md` §9）。AIを使う開発作業そのものの情報管理・認証情報・権限・外部コンテンツの扱い・記録（同 §5）。`exports/guide_context.md` に要点を追加し、Skill の同梱版を再生成。（PR #77、Issue #76）
