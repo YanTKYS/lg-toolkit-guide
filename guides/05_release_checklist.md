@@ -166,6 +166,7 @@ git diff --cached --name-only
 - [ ] 配布zipの中身が利用者向けに整理されている。
 - [ ] GitHub ActionsのNode.js警告に配慮している。
 - [ ] Release作成に必要なpermissionsが設定されている。
+- [ ] 利用しているActionの版を確認し、入力値（`version` 等）を `run:` に直接展開していない。
 
 ## 14. 未対応事項の記録欄
 

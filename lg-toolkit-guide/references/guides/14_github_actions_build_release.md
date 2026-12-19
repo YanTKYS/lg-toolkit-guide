@@ -194,7 +194,22 @@ env:
 
 補足:
 
-- `actions/checkout`、`actions/setup-dotnet`、`actions/upload-artifact` などは、利用時点の最新版またはNode 24対応版を確認する。
+- 利用するActionは、利用時点の最新の安定版（メジャー版）を公式のリリースで確認する。2026-12-19時点で確認したメジャー版は次のとおり。いずれもNode 24で動作する。
+
+| Action | 推奨メジャー版 |
+| --- | --- |
+| `actions/checkout` | v7 |
+| `actions/setup-node` | v7 |
+| `actions/setup-python` | v7 |
+| `actions/setup-dotnet` | v6 |
+| `actions/cache` | v6 |
+| `actions/upload-artifact` | v7 |
+| `actions/download-artifact` | v8 |
+
+- `actions/setup-dotnet` のバージョンは、Action自体の版である。ビルド対象のSDK・ランタイムは、`with: dotnet-version` で別に指定し、アプリの対象に合わせる。
+- 旧版（`checkout@v4`、`setup-dotnet@v4` など）を使い続ける場合は、警告への対応方針を個別ツールで判断する。
+- セルフホストランナーでは、Node 24対応のActionを動かせるrunnerの版を確認する。
+- 版を更新するときは、各Actionのリリースノートで、入力や出力の変更がないかを確認する。
 - 警告を無視してよいかは、個別ツールの保守方針とGitHub Actionsのサポート状況を確認して判断する。
 
 ## 8. permissions
@@ -210,8 +225,17 @@ permissions:
 
 補足:
 
-- 通常ビルドだけでReleaseを作成しないworkflowでは、より狭い権限にできるか検討する。
+- 通常ビルドだけでReleaseを作成しないworkflowでは、より狭い権限（`contents: read`）にできるか検討する。
 - Release作成・更新を行うjobだけに必要権限を付与する構成も検討する。
+- `actions/checkout` は、既定でトークンをローカルのgit設定に残す。後続でpushしないjobでは、`persist-credentials: false` を指定する。
+- Actionの固定方法（メジャー版のタグか、コミットSHAか）は、組織の方針と個別ツールの保守方針に従う。SHAで固定する場合は、更新時に対応する版をコメントなどで追えるようにする。
+
+### 未信頼の入力の扱い
+
+`workflow_dispatch` の入力、PRのタイトル・ブランチ名・本文、issueの内容などは、実行者や外部の者が自由に決められる値である。`run:` の中に `${{ ... }}` で直接展開すると、値がシェルのコマンドとして解釈されるおそれがある。
+
+- 一度 `env:` に渡し、スクリプトでは環境変数として参照する。
+- `version` のように形式が決まっている入力は、使う前に形式（例: `v1.0.0`）を検査し、合わない場合は失敗させる。
 
 ## 9. C# WinForms向けの最小フロー例
 
@@ -247,11 +271,18 @@ env:
 jobs:
   release-build:
     runs-on: windows-latest
+    env:
+      VERSION: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "8.0.x"
+      - name: Check version format
+        run: |
+          if ($env:VERSION -notmatch '^v\d+\.\d+\.\d+$') { throw "Invalid version: $env:VERSION" }
       - run: dotnet restore
       - run: dotnet build --configuration Release --no-restore
       - run: dotnet publish src/YourApp/YourApp.csproj --configuration Release --output publish
@@ -262,12 +293,13 @@ jobs:
           Copy-Item publish/*.dll dist/bin/ -ErrorAction SilentlyContinue
           Copy-Item publish/*.json dist/bin/ -ErrorAction SilentlyContinue
       - name: Create zip
-        run: Compress-Archive -Path dist/* -DestinationPath "YourRepo_${{ inputs.version }}.zip" -Force
+        run: Compress-Archive -Path dist/* -DestinationPath "YourRepo_$env:VERSION.zip" -Force
 ```
 
 注意:
 
 - 上記は汎用サンプルであり、完全なworkflowではありません。
+- Release作成・更新でトークンを使う場合、`persist-credentials: false` のままでよいかは、利用するActionやスクリプトの認証方法に合わせて確認する。
 - 実際のプロジェクト名、Target Framework、Runtime Identifier、self-contained設定、single-file設定、zip構成は個別ツールで調整する。
 - release noteの抽出、artifactアップロード、Release作成・更新処理は、利用するActionやスクリプトに合わせて個別に実装する。
 - GitHub Actionsの成功だけで、利用端末での動作確認が完了した扱いにしない。
@@ -283,6 +315,7 @@ GitHub Actions / Releaseを導入した個別ツールでは、作業報告に�
 - Release title / body の取得方法。
 - 同一バージョン再実行時の更新方針。
 - 配布zip名と構成。
+- 利用しているActionの版と、固定方法。
 - GitHub ActionsのNode.js警告への対応状況。
 - Release作成・更新に必要なpermissions。
 - 今回あえて自動化しなかった作業。
