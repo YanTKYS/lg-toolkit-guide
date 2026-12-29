@@ -9,7 +9,7 @@
 
 ## 2026-12
 
-- **2026-12-29** 最近の実開発で得た知見を補足。既存アプリケーションで使える成果物を生成する提供方式の比較、機能開発の休止と保守・提供の終了の区別（`guides/00_policy.md` §5、§10）。生成・変換ファイルの品質確認、同梱ライブラリが実行時に読み込む資産の確認（`guides/01_ai_coding_rules.md` §8、§9、`guides/05_release_checklist.md`）。マスキング・墨消しと情報の除去の区別、設定値と業務データの区別（`guides/03_security_privacy_rules.md` §3、§15）。補足説明の分離、未保存内容の保護、読込み中の誤編集防止（`guides/04_ui_ux_rules.md`）。`exports/guide_context.md` に要点を追加し、Skill の同梱版を再生成。（Issue #86）
+- **2026-12-29** 最近の実開発で得た知見を補足。既存アプリケーションで使える成果物を生成する提供方式の比較、機能開発の休止と保守・提供の終了の区別（`guides/00_policy.md` §5、§10）。生成・変換ファイルの品質確認、同梱ライブラリが実行時に読み込む資産の確認（`guides/01_ai_coding_rules.md` §8、§9、`guides/05_release_checklist.md`）。マスキング・墨消しと情報の除去の区別、設定値と業務データの区別（`guides/03_security_privacy_rules.md` §3、§15）。補足説明の分離、未保存内容の保護、読込み中の誤編集防止（`guides/04_ui_ux_rules.md`）。`exports/guide_context.md` に要点を追加し、Skill の同梱版を再生成。（PR #87、Issue #86）
 - **2026-12-27** 公開トップと、Jekyllで生成されるガイド・プロンプト・記入例等のページにfaviconを設定。テーマ（primer）の差し込み口 `_includes/head-custom.html` を追加し、補助ツールと同じ `tools/favicon.svg` を参照する。テーマ、レイアウト、ガイドの内容、補助ツールは変更なし。（PR #85、Issue #84）
 - **2026-12-19** `guides/14_github_actions_build_release.md` の推奨Actionバージョンを更新（checkout・setup-node・setup-python v7、setup-dotnet・cache v6、upload-artifact v7、download-artifact v8。いずれもNode 24）し、Action自体とアプリ対象SDKの版が別であることを明記。あわせて、`persist-credentials: false`、固定方法は組織の方針に従うこと、未信頼の入力を `run:` に直接展開しないことを追記し、サンプルを修正。`guides/05_release_checklist.md` に確認項目を1行追加し、Skill の同梱版を再生成。（PR #83、Issue #82）
 - **2026-12-18** リポジトリ名の変更（`lg_toolkit_guide` → `lg-toolkit-guide`、`lg_toolkit` → `lg-toolkit`）に合わせ、README、`index.md`、ガイド、`exports/guide_context.md`、Skill、再生成スクリプトの出典表示、補助ツール（プロンプトビルダーの生成プロンプトとリンク、変換ツール、favicon）にある名称とGitHub・raw・Pages の URL を更新し、Skill の同梱版を再生成。Skill 名・配置・ライセンス、ガイドの内容、補助ツールの機能・データ形式は変更なし。（PR #81、Issue #80）
