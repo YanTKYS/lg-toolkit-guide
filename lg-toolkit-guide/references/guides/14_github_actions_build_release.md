@@ -39,7 +39,7 @@
 - PRブランチでは実行しない。
 - 実務上はPR merge後の `main` 更新で動く想定にする。
 - `main` への直接pushを防ぎたい場合は、GitHubのブランチ保護で制御する。
-- `workflow_dispatch` により手動実行も可能にする。
+- 手動での確認や再実行が必要な場合は、`workflow_dispatch` を追加する。自動起動だけで足りる場合は不要である。
 
 最小例:
 
@@ -48,7 +48,7 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
+  workflow_dispatch: # 任意
 ```
 
 補足:
